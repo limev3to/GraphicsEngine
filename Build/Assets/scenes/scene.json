@@ -57,6 +57,22 @@
       ]
     },
     {
+      "name": "Ogre",
+      "type": "Actor",
+      "tag": "Ogre",
+      "transform": {
+        "position": [ 5, 0, 5 ],
+        "rotation": [ 0, 180, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/ogre.obj",
+          "materials": [ "materials/ogre.instance.json" ]
+        }
+      ]
+    },
+    {
       "name": "Sphere",
       "type": "Actor",
       "tag": "Sphere",

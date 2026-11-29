@@ -49,15 +49,15 @@ struct Output
 Output main(Input input)
 {
 	Output output;
-    
+        
     float specularMask = specular_texture.Sample(specular_sampler, input.texcoord).r;
     float3 emissive = emissive_texture.Sample(emissive_sampler, input.texcoord).rgb * material.emissiveColor;
+    float3 normal = normal_texture.Sample(normal_sampler, input.texcoord).rgb * 2.0 - 1.0;
     
     float4 albedo = base_texture.Sample(base_sampler, input.texcoord) * material.baseColor; 
     float3 diffuse = lights.ambient;
     float3 specular = 0;
     
-    float3 normal = normal_texture.Sample(normal_sampler, input.texcoord).rgb * 2.0 - 1.0;
     //normal.xy *= material.normalStrength;
     
     float3 nNormal = normalize(input.normal);
@@ -65,6 +65,7 @@ Output main(Input input)
     float3 B = cross(nNormal, T);
     float3x3 TBN = float3x3(T, B, nNormal);
     float3 N = normalize(mul(normal, TBN));
+    input.normal = mul(normalize(normal), TBN);
     
     float3 V = normalize(frame.cameraPosition - input.worldPosition);
     for (uint i = 0; i < lights.count; i++)
