@@ -38,6 +38,7 @@ struct Input
     float2 texcoord : TEXCOORD0;
     float3 worldPosition : TEXCOORD1;
     float3 normal : TEXCOORD2;
+    float3 tangent : TEXCOORD3;
 };
 
 struct Output
@@ -55,6 +56,15 @@ Output main(Input input)
     float4 albedo = base_texture.Sample(base_sampler, input.texcoord) * material.baseColor; 
     float3 diffuse = lights.ambient;
     float3 specular = 0;
+    
+    float3 normal = normal_texture.Sample(normal_sampler, input.texcoord).rgb * 2.0 - 1.0;
+    //normal.xy *= material.normalStrength;
+    
+    float3 nNormal = normalize(input.normal);
+    float3 T = normalize(input.tangent);// - nNormal * dot(input.tangent, nNormal));
+    float3 B = cross(nNormal, T);
+    float3x3 TBN = float3x3(T, B, nNormal);
+    float3 N = normalize(mul(normal, TBN));
     
     float3 V = normalize(frame.cameraPosition - input.worldPosition);
     for (uint i = 0; i < lights.count; i++)
