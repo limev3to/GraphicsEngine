@@ -1,8 +1,12 @@
 #include "pch.h"
 #include "Framework/Scene.h"
 #include "Framework/Actor.h"
+#include "Engine.h"
 #include "Core/Factory.h"
-#include "Components/ColliderComponent.h"
+#include "Renderer/Renderer.h"
+#include "Renderer/Light.h"
+#include "Components/CameraComponent.h"
+#include "Components/LightComponent.h"
 
 namespace nu {
 
@@ -22,7 +26,7 @@ namespace nu {
 			actor->Update(dt);
 		}
 
-		UpdateCollisions();
+		//UpdateCollisions();
 
 		for (auto& actor : m_actors) {
 			if (actor->GetDestroyed())
@@ -41,7 +45,6 @@ namespace nu {
 		}
 		m_pendingActors.clear();
 	}
-
 
 	bool Scene::Load(const std::string& sceneName)
 	{
@@ -90,40 +93,57 @@ namespace nu {
 		return true;
 	}
 
+	void Scene::Draw(const Renderer& renderer) {
 
-	void Scene::Draw(const class Renderer& renderer) {
+		FrameUniform frameUniform{};
+
+		auto camera = GetActorByName("Camera");
+		if (camera) {
+
+			auto cameraComponent = camera->GetComponent<CameraComponent>();
+
+			if (cameraComponent) {
+				frameUniform.cameraPosition = camera->GetTransform().position;
+				frameUniform.view = cameraComponent->GetView();
+				frameUniform.projection = cameraComponent->GetProjection();
+				frameUniform.viewProjection = frameUniform.projection * frameUniform.view;
+
+				renderer.SetVertexUniform(UniformSlot::Frame, &frameUniform, sizeof(frameUniform));
+				renderer.SetFragmentUniform(UniformSlot::Frame, &frameUniform, sizeof(frameUniform));
+			}
+		}
+
+		LightUniform lightUniform{};
+		lightUniform.ambient = m_ambientLight;
+
+		auto lights = GetActorsByTag("Light");
+		for (auto light : lights)
+		{
+			if (!light->IsActive()) continue;
+
+			auto lightComponent = light->GetComponent<LightComponent>();
+			if (lightComponent && lightComponent->IsActive())
+			{
+				lightUniform.lights[lightUniform.count++] = lightComponent->GetLightData();
+			}
+		}
+
+		renderer.SetVertexUniform(UniformSlot::Light, &lightUniform, sizeof(lightUniform));
+		renderer.SetFragmentUniform(UniformSlot::Light, &lightUniform, sizeof(lightUniform));
+
 		for (auto& actor : m_actors) {
+			if (actor && actor->IsActive())
 			actor->Draw(renderer);
 		}
 	}
 
+	void Scene::UpdateGui()
+	{
+		glm::vec3 clearColor = Engine::Get().GetRenderer().GetClearColor();
 
-	void Scene::UpdateCollisions() {
-		
-		for (auto& actorA : m_actors) {
+		ImGui::ColorEdit3("Clear Color", glm::value_ptr(clearColor));
+		Engine::Get().GetRenderer().SetClearColor(clearColor);
 
-			for (auto& actorB : m_actors) {
-				
-				if (actorA == actorB || actorA->m_destroyed || actorB->m_destroyed) continue;
-
-				auto colliderA = actorA->GetComponent<ColliderComponent>();
-				auto colliderB = actorB->GetComponent<ColliderComponent>();
-
-				if (!colliderA || !colliderB) continue;
-
-				if (colliderA->CheckCollision(*colliderB))
-				{
-					actorA->OnCollision(actorB.get());
-					actorB->OnCollision(actorA.get());
-				}
-
-				//float distance = (actorA->m_transform.position - actorB->m_transform.position).Length();
-				//if (distance <= actorA->GetRadius() + actorB->GetRadius()) {
-				//	actorA->OnCollision(actorB.get());
-				//	actorB->OnCollision(actorA.get());
-				//}
-			}
-		}
+		ImGui::ColorEdit3("Ambient Light", glm::value_ptr(m_ambientLight));
 	}
-
 }

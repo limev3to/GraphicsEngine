@@ -20,6 +20,10 @@ namespace nu {
 			requires std::derived_from<T, Resource>
 		res_t<T> GetWithID(const std::string& id, const std::string& name, Args&& ... args);
 
+		const auto& GetAll() { return m_resources; }
+
+		void Clear() { m_resources.clear(); }
+
 	private:
 		friend class Singleton<ResourceManager>;
 		ResourceManager() = default;
@@ -52,9 +56,6 @@ namespace nu {
 				return res_t<T>();
 			}
 
-			// store resource in map
-			m_resources[name] = resource;
-
 			// return resource
 			return resource;
 		}
@@ -68,6 +69,7 @@ namespace nu {
 		}
 
 		// add resource to resource manager
+		resource->SetName(id);
 		m_resources[id] = resource;
 
 		return resource;

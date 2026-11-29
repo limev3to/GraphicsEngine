@@ -1,6 +1,6 @@
 #pragma once
-#include "Math/Vector2.h"
 #include <vector>
+#include <glm/glm.hpp>
 
 namespace nu {
 	class Input {
@@ -27,7 +27,8 @@ namespace nu {
 		bool GetButtonPressed(MouseButton button) const { return !GetPrevButtonDown(button) && GetButtonDown(button); }
 		bool GetButtonReleased(MouseButton button) const { return GetPrevButtonDown(button) && !GetButtonDown(button); }
 
-		Vector2 GetMousePosition() const { return m_mousePosition; }
+		glm::vec2 GetMousePosition() const { return m_mousePosition; }
+		glm::vec2 GetMouseDelta() const { return m_mousePosition - m_prevMousePosition; }
 
 	private:
 		uint32_t GetButtonBit(MouseButton button) const;
@@ -41,6 +42,7 @@ namespace nu {
 		uint32_t m_buttonStates = 0;
 		uint32_t m_prevButtonStates = 0;
 
-		Vector2 m_mousePosition{0, 0};
+		glm::vec2 m_mousePosition{0, 0};
+		glm::vec2 m_prevMousePosition{0, 0};
 	};
 }

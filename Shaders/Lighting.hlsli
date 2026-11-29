@@ -4,13 +4,18 @@
 #define LIGHT_POINT       1
 #define LIGHT_SPOT        2
 
+//#define MAX_LIGHTS 8
+static const uint MAX_LIGHTS = 8;
+
 struct Material
 {
-    float4 color;
+    float4 baseColor;
+    float3 specularColor;
+    float1 shininess;
+    float3 emissiveColor;
+    float1 padding;
     float2 tiling;
     float2 offset;
-    float shininess;
-    float3 padding;
 };
 
 struct Light
@@ -21,10 +26,16 @@ struct Light
     float range;
     float3 color;
     float intensity;
-    float3 ambient;
     float innerCutoff;
     float outerCutoff;
-    float3 padding;
+    float2 padding;
+};
+
+struct Lights
+{
+    Light lights[MAX_LIGHTS];
+    float3 ambient;
+    uint count;
 };
 
 float calculateAttenuation(float distance, float range)
@@ -96,6 +107,6 @@ void calculateLighting(Light light, Material material, float3 position, float3 N
     // light arriving at the surface
     float3 radiance = light.color * light.intensity * attenuation;
 
-    diffuse = light.ambient + calculateDiffuse(radiance, N, L);
-    specular = calculateSpecular(radiance, N, L, V, material);
+    diffuse += calculateDiffuse(radiance, N, L);
+    specular += calculateSpecular(radiance, N, L, V, material);
 }
