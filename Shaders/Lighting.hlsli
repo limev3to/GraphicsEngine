@@ -16,6 +16,7 @@ struct Material
     float1 padding;
     float2 tiling;
     float2 offset;
+    float4 params;
 };
 
 struct Light

@@ -205,6 +205,10 @@
     <None Include="..\Build\Assets\materials\ogre.instance.json" />
     <None Include="..\Build\Assets\materials\phong-default.material.json" />
     <None Include="..\Build\Assets\materials\phong-normal.material.json" />
+    <None Include="..\Build\Assets\materials\reflection.instance.json" />
+    <None Include="..\Build\Assets\materials\reflection.material.json" />
+    <None Include="..\Build\Assets\materials\refraction.instance.json" />
+    <None Include="..\Build\Assets\materials\refraction.material.json" />
     <None Include="..\Build\Assets\materials\skybox.instance.json" />
     <None Include="..\Build\Assets\materials\skybox.material.json" />
     <None Include="..\Build\Assets\materials\spot.instance.json" />
@@ -260,6 +264,16 @@
       <FileType>Document</FileType>
     </CustomBuild>
     <CustomBuild Include="..\Shaders\skybox.vert.hlsl">
+      <FileType>Document</FileType>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="..\Shaders\reflection.vert.hlsl">
+      <FileType>Document</FileType>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="..\Shaders\refraction.vert.hlsl">
       <FileType>Document</FileType>
     </CustomBuild>
   </ItemGroup>
