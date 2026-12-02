@@ -97,8 +97,13 @@ namespace nu {
 
 		FrameUniform frameUniform{};
 
-		auto camera = GetActorByName("Camera");
-		if (camera) {
+		//auto camera = GetActorByName("Camera");
+		//if (camera) {
+
+		auto cameras = GetActorsByTag("Camera");
+		for (Actor* camera : cameras) 
+		{
+			if (!camera->IsActive()) continue;
 
 			auto cameraComponent = camera->GetComponent<CameraComponent>();
 
@@ -111,6 +116,7 @@ namespace nu {
 				renderer.SetVertexUniform(UniformSlot::Frame, &frameUniform, sizeof(frameUniform));
 				renderer.SetFragmentUniform(UniformSlot::Frame, &frameUniform, sizeof(frameUniform));
 			}
+			break;
 		}
 
 		LightUniform lightUniform{};
