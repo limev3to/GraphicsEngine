@@ -36,9 +36,10 @@
       "components": [
         {
           "type": "CameraComponent",
-          "fov": 70,
+          "fov": 60,
           "near_plane": 0.001,
-          "far_plane": 5000
+          "far_plane": 5000,
+          "aspect_ratio": 1
         }
       ]
     },
@@ -66,6 +67,36 @@
           "type": "ModelComponent",
           "model": "models/cube.obj",
           "materials": [ "materials/skybox.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "Cube",
+      "active": false,
+      "type": "Actor",
+      "transform": {
+        "pos": [ 0, 2, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/cube.obj",
+          "materials": [ "materials/rtt.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "PostProcess",
+      "active": false,
+      "type": "Actor",
+      "transform": {
+        "pos": [ 0, 2, 0 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/quad.obj",
+          "materials": [ "materials/postprocess.instance.json" ]
         }
       ]
     },

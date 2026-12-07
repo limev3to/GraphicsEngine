@@ -1,13 +1,7 @@
 #include "Engine.h"
-#include "Core/File.h"
-#include "Framework/Scene.h"
 
-
-#define GLM_ENABLE_EXPERIMENTAL
-#include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
-#include <glm/gtx/euler_angles.hpp>
-#include <glm/gtx/transform.hpp>
+//#define RTT
+#define POST_PROCESS
 
 using namespace nu;
 
@@ -22,17 +16,19 @@ int main()
 
     auto colorTexture = std::make_shared<Texture>();
     colorTexture->Create(
-        512,
-        512,
+        renderer.GetWidth(),
+        renderer.GetHeight(),
         SDL_GPU_TEXTUREFORMAT_R8G8B8A8_UNORM,
         SDL_GPU_TEXTUREUSAGE_COLOR_TARGET | SDL_GPU_TEXTUREUSAGE_SAMPLER,
         renderer
     );
 
+    Resources().AddResource("render_texture", colorTexture);
+
     auto depthTexture = std::make_shared<Texture>();
     depthTexture->Create(
-        512,
-        512,
+        renderer.GetWidth(),
+        renderer.GetHeight(),
         SDL_GPU_TEXTUREFORMAT_D32_FLOAT,
         SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET,
         renderer
@@ -102,18 +98,63 @@ int main()
         Engine::Get().GetEditor().BeginFrame();
         Engine::Get().GetEditor().Update(scene);
 
+
         // RENDER
-        renderer.BeginFrame();
+#ifdef RTT
+        if (renderer.BeginFrame())
+        {
+            // render to texture
+            scene.GetActorByName("CameraA")->SetActive(false);
+            scene.GetActorByName("CameraB")->SetActive(true);
+            scene.GetActorByName("Cube")->SetActive(false);
 
-        scene.Draw(renderer);
+            renderer.BeginRenderPass(*colorTexture, *depthTexture);
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
 
-        Engine::Get().GetRenderer().EndRenderPass();
-        Engine::Get().GetEditor().Draw(renderer);
+            // render to screen
+            scene.GetActorByName("CameraA")->SetActive(true);
+            scene.GetActorByName("CameraB")->SetActive(false);
+            scene.GetActorByName("Cube")->SetActive(true);
 
-        renderer.EndFrame();
+            renderer.BeginRenderPass();
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
+
+            Engine::Get().GetEditor().Draw(renderer);
+            renderer.EndFrame();
+        }
+#elif defined(POST_PROCESS)        
+        if (renderer.BeginFrame())
+        {
+            // render to texture
+            renderer.BeginRenderPass(*colorTexture, *depthTexture);
+            scene.Draw(renderer);
+            renderer.EndRenderPass();
+
+            // render to screen
+            renderer.BeginRenderPass();
+            scene.GetActorByName("PostProcess")->Draw(renderer);
+            renderer.EndRenderPass();
+
+            Engine::Get().GetEditor().Draw(renderer);
+            renderer.EndFrame();
+        }
+#else
+        if (renderer.BeginFrame())
+        {
+            renderer.BeginRenderPass();
+
+            scene.Draw(renderer);
+
+            renderer.EndRenderPass();
+            Engine::Get().GetEditor().Draw(renderer);
+
+            renderer.EndFrame();
+        }
+#endif
     }
 
-    // SHUTDOWN
     Engine::Get().Shutdown();
 
     return 0;

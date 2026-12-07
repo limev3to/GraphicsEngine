@@ -72,6 +72,24 @@
     <None Include="..\Build\Assets\materials\refraction.material.json">
       <Filter>Assets\Materials</Filter>
     </None>
+    <None Include="..\Build\Assets\materials\cubemap.frag.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\Build\Assets\materials\rtt.instance.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\Build\Assets\materials\postprocess.instance.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\Build\Assets\materials\postprocess.material.json">
+      <Filter>Assets\Materials</Filter>
+    </None>
+    <None Include="..\Shaders\fullscreen.vert.json">
+      <Filter>Assets\Shaders</Filter>
+    </None>
+    <None Include="..\Shaders\postprocess.frag.json">
+      <Filter>Assets\Shaders</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="..\Shaders\color.frag.hlsl">
@@ -120,6 +138,12 @@
       <Filter>Assets\Shaders</Filter>
     </CustomBuild>
     <CustomBuild Include="..\Shaders\refraction.vert.hlsl">
+      <Filter>Assets\Shaders</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\Shaders\fullscreen.vert.hlsl">
+      <Filter>Assets\Shaders</Filter>
+    </CustomBuild>
+    <CustomBuild Include="..\Shaders\postprocess.frag.hlsl">
       <Filter>Assets\Shaders</Filter>
     </CustomBuild>
   </ItemGroup>

@@ -20,12 +20,12 @@ namespace nu
 		void UpdateGui() override;
 
 	private:
-		glm::mat4x4 m_view;
-		glm::mat4x4 m_projection;
+		glm::mat4x4 m_view{};
+		glm::mat4x4 m_projection{};
 
 		float m_fov{ 70.0f };
 		float m_nearPlane{ 0.001f };
 		float m_farPlane{ 300.0f };
-		float m_aspectRatio{ 16.0f / 9.0f };
+		float m_aspectRatio = 0.0f;
 	};
 }

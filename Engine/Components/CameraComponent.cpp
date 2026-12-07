@@ -8,9 +8,9 @@ namespace nu
 {
 	FACTORY_REGISTER(CameraComponent)
 
-		void CameraComponent::Start()
+	void CameraComponent::Start()
 	{
-		m_aspectRatio = Engine::Get().GetRenderer().GetWidth() / (float)Engine::Get().GetRenderer().GetHeight();
+		if (!m_aspectRatio) m_aspectRatio = (float)Engine::Get().GetRenderer().GetWidth() / Engine::Get().GetRenderer().GetHeight();
 	}
 
 	void CameraComponent::Update(float dt)
@@ -23,8 +23,9 @@ namespace nu
 
 	void CameraComponent::Draw(const Renderer& renderer)
 	{
-
+	
 	}
+
 
 	void CameraComponent::Read(const json::value_t& value)
 	{
@@ -33,11 +34,13 @@ namespace nu
 		JSON_READ_NAME(value, "fov", m_fov);
 		JSON_READ_NAME(value, "near_plane", m_nearPlane);
 		JSON_READ_NAME(value, "far_plane", m_farPlane);
+		JSON_READ_NAME(value, "aspect_ratio", m_aspectRatio);
 	}
 	void CameraComponent::UpdateGui()
 	{
-		ImGui::DragFloat("FOV", &m_fov, 0.1f);
+		ImGui::DragFloat("FOV", &m_fov, 0.1f, 1.0f, 170.0f);		
 		ImGui::DragFloat("Near Plane", &m_nearPlane, 0.1f);
 		ImGui::DragFloat("Far Plane", &m_farPlane, 0.1f);
+		ImGui::DragFloat("Aspect Ratio", &m_aspectRatio, 0.1f, 0.1f, 10.0f);
 	}
 }
