@@ -97,8 +97,7 @@ namespace nu {
 
 		FrameUniform frameUniform{};
 
-		//auto camera = GetActorByName("Camera");
-		//if (camera) {
+		frameUniform.time = Engine::Get().GetTime().GetTime();
 
 		auto cameras = GetActorsByTag("Camera");
 		for (Actor* camera : cameras) 

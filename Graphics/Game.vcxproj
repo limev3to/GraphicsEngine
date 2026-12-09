@@ -228,6 +228,7 @@
     </CustomBuild>
     <None Include="..\Shaders\fullscreen.vert.json" />
     <None Include="..\Shaders\postprocess.frag.json" />
+    <None Include="..\Shaders\utils.hlsli" />
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="..\Shaders\color.frag.hlsl">

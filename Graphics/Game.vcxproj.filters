@@ -90,6 +90,9 @@
     <None Include="..\Shaders\postprocess.frag.json">
       <Filter>Assets\Shaders</Filter>
     </None>
+    <None Include="..\Shaders\utils.hlsli">
+      <Filter>Assets\Shaders</Filter>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="..\Shaders\color.frag.hlsl">
