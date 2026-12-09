@@ -139,7 +139,7 @@ namespace nu
 			ImGui::CheckboxFlags("Pixelate", &m_data.iparams[0], (uint32_t)PostProcess::PIXELATE);
 			ImGui::CheckboxFlags("Wave", &m_data.iparams[0], (uint32_t)PostProcess::WAVE);
 		}
-		else if (m_material->GetMaterialType() == MaterialType::)
+		//else if (m_material->GetMaterialType() == MaterialType::)
 
 		ImGui::ColorEdit4("Base Color", glm::value_ptr(m_data.baseColor));
 		ImGui::ColorEdit3("Specular Color", glm::value_ptr(m_data.specularColor));
