@@ -1,6 +1,5 @@
 #include "Engine.h"
 
-//#define RTT
 #define POST_PROCESS
 
 using namespace nu;
@@ -37,37 +36,149 @@ int main()
     Scene scene;
     scene.Load("scenes/scene-skybox.json");
 
-    //for (int i = 0; i < 5; i++)
-    //{
-    //    auto cow = Factory::Instance().Create<Actor>("CowPrototype");
-    //    cow->SetPosition({ (rand() % 41) - 20, -0.5, (rand() % 41) - 20 });
-    //    cow->SetRotation({-90, rand() % 360, 0});
-    //    scene.AddActor(std::move(cow));
-    //}
+    // Normal Spots
+    for (int i = 0; i < 110; i++)
+    {
+        auto cow = Factory::Instance().Create<Actor>("NormalSpot");
+        cow->SetPosition({ (rand() % 501) - 250, -0.5, (rand() % 121) - 60 });
+        cow->SetRotation({ 0, rand() % 360, 0 });
+        scene.AddActor(std::move(cow));
+    }
 
-    //for (int i = 0; i < 5; i++)
-    //{
-    //    auto horse = Factory::Instance().Create<Actor>("HorsePrototype");
-    //    horse->SetPosition({ (rand() % 41) - 20, -0.5, (rand() % 41) - 20 });
-    //    horse->SetRotation({-90, rand() % 360, 0});
-    //    scene.AddActor(std::move(horse));
-    //}
+    // Reflection Spots
+    for (int i = 0; i < 110; i++)
+    {
+        auto cow = Factory::Instance().Create<Actor>("ReflectSpot");
+        cow->SetPosition({ (rand() % 501) - 250, -0.5, (rand() % 121) - 60 });
+        cow->SetRotation({ 0, rand() % 360, 0 });
+        scene.AddActor(std::move(cow));
+    }
 
-    //for (int i = 0; i < 5; i++)
-    //{
-    //    auto bull = Factory::Instance().Create<Actor>("BullPrototype");
-    //    bull->SetPosition({ (rand() % 41) - 20, -0.5, (rand() % 41) - 20 });
-    //    bull->SetRotation({-90, rand() % 360, 0});
-    //    scene.AddActor(std::move(bull));
-    //}
+    // Refraction Spots
+    for (int i = 0; i < 110; i++)
+    {
+        auto cow = Factory::Instance().Create<Actor>("RefractSpot");
+        cow->SetPosition({ (rand() % 501) - 250, -0.5, (rand() % 121) - 60 });
+        cow->SetRotation({ 0, rand() % 360, 0 });
+        scene.AddActor(std::move(cow));
+    }
 
-    //for (int i = 0; i < 5; i++)
-    //{
-    //    auto donkey = Factory::Instance().Create<Actor>("DonkeyPrototype");
-    //    donkey->SetPosition({ (rand() % 41) - 20, -0.5, (rand() % 41) - 20 });
-    //    donkey->SetRotation({-90, rand() % 360, 0});
-    //    scene.AddActor(std::move(donkey));
-    //}
+    // Lava Spots
+    for (int i = 0; i < 110; i++)
+    {
+        auto cow = Factory::Instance().Create<Actor>("LavaSpot");
+        cow->SetPosition({ (rand() % 501) - 250, -0.5, (rand() % 121) - 60 });
+        cow->SetRotation({ 0, rand() % 360, 0 });
+        scene.AddActor(std::move(cow));
+    }
+
+    // Normal Cow2's
+    for (int i = 0; i < 110; i++)
+    {
+        auto cow = Factory::Instance().Create<Actor>("NormalCow2");
+        cow->SetPosition({ (rand() % 501) - 250, -0.5, (rand() % 121) - 60 });
+        cow->SetRotation({ -90, rand() % 360, 0 });
+        scene.AddActor(std::move(cow));
+    }
+
+    // Reflection Cow2's
+    for (int i = 0; i < 110; i++)
+    {
+        auto cow = Factory::Instance().Create<Actor>("ReflectCow2");
+        cow->SetPosition({ (rand() % 501) - 250, -0.5, (rand() % 121) - 60 });
+        cow->SetRotation({-90, rand() % 360, 0});
+        scene.AddActor(std::move(cow));
+    }
+
+    // Refraction Cow2's
+    for (int i = 0; i < 110; i++)
+    {
+        auto cow = Factory::Instance().Create<Actor>("RefractCow2");
+        cow->SetPosition({ (rand() % 501) - 250, -0.5, (rand() % 121) - 60 });
+        cow->SetRotation({ -90, rand() % 360, 0 });
+        scene.AddActor(std::move(cow));
+    }
+
+    // Normal Bulls
+    for (int i = 0; i < 110; i++)
+    {
+        auto bull = Factory::Instance().Create<Actor>("NormalBull");
+        bull->SetPosition({ (rand() % 501) - 250, -0.5, (rand() % 121) - 60 });
+        bull->SetRotation({ -90, rand() % 360, 0 });
+        scene.AddActor(std::move(bull));
+    }
+
+    // Reflection Bulls
+    for (int i = 0; i < 110; i++)
+    {
+        auto bull = Factory::Instance().Create<Actor>("ReflectBull");
+        bull->SetPosition({ (rand() % 501) - 250, -0.5, (rand() % 121) - 60 });
+        bull->SetRotation({ -90, rand() % 360, 0 });
+        scene.AddActor(std::move(bull));
+    }
+
+    // Refraction Bulls
+    for (int i = 0; i < 110; i++)
+    {
+        auto bull = Factory::Instance().Create<Actor>("RefractBull");
+        bull->SetPosition({ (rand() % 501) - 250, -0.5, (rand() % 121) - 60 });
+        bull->SetRotation({ -90, rand() % 360, 0 });
+        scene.AddActor(std::move(bull));
+    }
+
+    // Normal Horses
+    for (int i = 0; i < 110; i++)
+    {
+        auto horse = Factory::Instance().Create<Actor>("NormalHorse");
+        horse->SetPosition({ (rand() % 501) - 250, -0.5, (rand() % 121) - 60 });
+        horse->SetRotation({-90, rand() % 360, 0});
+        scene.AddActor(std::move(horse));
+    }
+
+    // Reflection Horses
+    for (int i = 0; i < 110; i++)
+    {
+        auto horse = Factory::Instance().Create<Actor>("ReflectHorse");
+        horse->SetPosition({ (rand() % 501) - 250, -0.5, (rand() % 121) - 60 });
+        horse->SetRotation({ -90, rand() % 360, 0 });
+        scene.AddActor(std::move(horse));
+    }    
+    
+    // Refraction Horses
+    for (int i = 0; i < 110; i++)
+    {
+        auto horse = Factory::Instance().Create<Actor>("RefractHorse");
+        horse->SetPosition({ (rand() % 501) - 250, -0.5, (rand() % 121) - 60 });
+        horse->SetRotation({ -90, rand() % 360, 0 });
+        scene.AddActor(std::move(horse));
+    }
+
+    // Normal Donkeys
+    for (int i = 0; i < 110; i++)
+    {
+        auto donkey = Factory::Instance().Create<Actor>("NormalDonkey");
+        donkey->SetPosition({ (rand() % 501) - 250, -0.5, (rand() % 121) - 60 });
+        donkey->SetRotation({ -90, rand() % 360, 0 });
+        scene.AddActor(std::move(donkey));
+    }
+
+    // Reflection Donkeys
+    for (int i = 0; i < 110; i++)
+    {
+        auto donkey = Factory::Instance().Create<Actor>("ReflectDonkey");
+        donkey->SetPosition({ (rand() % 501) - 250, -0.5, (rand() % 121) - 60 });
+        donkey->SetRotation({ -90, rand() % 360, 0 });
+        scene.AddActor(std::move(donkey));
+    }
+
+    // Refraction Donkeys
+    for (int i = 0; i < 110; i++)
+    {
+        auto donkey = Factory::Instance().Create<Actor>("RefractDonkey");
+        donkey->SetPosition({ (rand() % 501) - 250, -0.5, (rand() % 121) - 60 });
+        donkey->SetRotation({-90, rand() % 360, 0});
+        scene.AddActor(std::move(donkey));
+    }
 
     // MAIN LOOP
     bool quit = false;

@@ -101,31 +101,248 @@
       ]
     },
     {
-      "name": "Reflection",
+      "name": "NormalSpot",
       "type": "Actor",
       "active": true,
+      "prototype": true,
       "transform": {
-        "position": [ -2, 0, 0 ]
+        "rotation": [ 0, 0, 0 ],
+        "scale": [ 2, 2, 2 ]
       },
       "components": [
         {
           "type": "ModelComponent",
-          "model": "models/sphere.obj",
+          "model": "models/spot.obj",
+          "materials": [ "materials/spot.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "ReflectSpot",
+      "type": "Actor",
+      "active": true,
+      "prototype": true,
+      "transform": {
+        "rotation": [ 0, 0, 0 ],
+        "scale": [ 2, 2, 2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/spot.obj",
           "materials": [ "materials/reflection.instance.json" ]
         }
       ]
     },
     {
-      "name": "Refraction",
+      "name": "RefractSpot",
       "type": "Actor",
       "active": true,
+      "prototype": true,
       "transform": {
-        "position": [ 2, 0, 0 ]
+        "rotation": [ 0, 0, 0 ],
+        "scale": [ 2, 2, 2 ]
       },
       "components": [
         {
           "type": "ModelComponent",
-          "model": "models/sphere.obj",
+          "model": "models/spot.obj",
+          "materials": [ "materials/refraction.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "LavaSpot",
+      "type": "Actor",
+      "active": true,
+      "prototype": true,
+      "transform": {
+        "rotation": [ 0, -90, 0 ],
+        "scale": [ 2, 2, 2 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/spot.obj",
+          "materials": [ "materials/lava.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "NormalCow2",
+      "type": "Actor",
+      "active": true,
+      "prototype": true,
+      "transform": {
+        "scale": [ 0.5, 0.5, 0.5 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/cow2.fbx"
+        }
+      ]
+    },
+    {
+      "name": "ReflectCow2",
+      "type": "Actor",
+      "active": true,
+      "prototype": true,
+      "transform": {
+        "scale": [ 0.5, 0.5, 0.5 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/cow2.fbx",
+          "materials": [ "materials/reflection.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "RefractCow2",
+      "type": "Actor",
+      "active": true,
+      "prototype": true,
+      "transform": {
+        "scale": [ 0.5, 0.5, 0.5 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/cow2.fbx",
+          "materials": [ "materials/refraction.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "NormalBull",
+      "type": "Actor",
+      "prototype": true,
+      "transform": {
+        "scale": [ 50, 50, 50 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/bull.glb"
+        }
+      ]
+    },
+    {
+      "name": "ReflectBull",
+      "type": "Actor",
+      "prototype": true,
+      "transform": {
+        "scale": [ 50, 50, 50 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/bull.glb",
+          "materials": [ "materials/reflection.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "RefractBull",
+      "type": "Actor",
+      "prototype": true,
+      "transform": {
+        "scale": [ 50, 50, 50 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/bull.glb",
+          "materials": [ "materials/refraction.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "NormalHorse",
+      "type": "Actor",
+      "prototype": true,
+      "transform": {
+        "scale": [ 50, 50, 50 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/horse.glb"
+        }
+      ]
+    },
+    {
+      "name": "ReflectHorse",
+      "type": "Actor",
+      "prototype": true,
+      "transform": {
+        "scale": [ 50, 50, 50 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/horse.glb",
+          "materials": [ "materials/reflection.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "RefractHorse",
+      "type": "Actor",
+      "prototype": true,
+      "transform": {
+        "scale": [ 50, 50, 50 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/horse.glb",
+          "materials": [ "materials/refraction.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "NormalDonkey",
+      "type": "Actor",
+      "prototype": true,
+      "transform": {
+        "scale": [ 0.5, 0.5, 0.5 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/donkey.fbx"
+        }
+      ]
+    },
+    {
+      "name": "ReflectDonkey",
+      "type": "Actor",
+      "prototype": true,
+      "transform": {
+        "scale": [ 0.5, 0.5, 0.5 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/donkey.fbx",
+          "materials": [ "materials/reflection.instance.json" ]
+        }
+      ]
+    },
+    {
+      "name": "RefractDonkey",
+      "type": "Actor",
+      "prototype": true,
+      "transform": {
+        "scale": [ 0.5, 0.5, 0.5 ]
+      },
+      "components": [
+        {
+          "type": "ModelComponent",
+          "model": "models/donkey.fbx",
           "materials": [ "materials/refraction.instance.json" ]
         }
       ]
